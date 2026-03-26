@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the Wacké platform.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "tokens": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "tokens", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A chat message in a stream.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "username": { "type": "string" },
+        "text": { "type": "string" },
+        "isSlang": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "color": { "type": "string" },
+        "rotation": { "type": "number" }
+      },
+      "required": ["uid", "username", "text", "createdAt"]
+    },
+    "Stream": {
+      "title": "Stream",
+      "description": "A live stream session.",
+      "type": "object",
+      "properties": {
+        "streamerId": { "type": "string" },
+        "streamerName": { "type": "string" },
+        "streamerAvatar": { "type": "string" },
+        "title": { "type": "string" },
+        "viewers": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["streamerId", "streamerName", "isActive", "createdAt"]
+    },
+    "Follow": {
+      "title": "Follow",
+      "description": "A follow relationship between two users.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "followedId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "followedId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile and data."
+    },
+    "/streams/{streamId}": {
+      "schema": "Stream",
+      "description": "Live stream metadata."
+    },
+    "/streams/{streamId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Chat messages for a specific stream."
+    },
+    "/follows/{followId}": {
+      "schema": "Follow",
+      "description": "Follow relationship between users."
+    }
+  }
+}

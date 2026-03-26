@@ -1,0 +1,8 @@
+{
+  "name": "Wacké",
+  "description": "The chaotic, French-first live streaming platform for QC Gen Z. Graffiti chat, Sacre Mode, and pure dépanneur drama.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ]
+}
